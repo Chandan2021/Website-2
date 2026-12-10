@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "website-2",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-07",
+  "observability": { "enabled": true },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [{ "binding": "DB" }],
+  "triggers": { "crons": ["0 21 * * 0"] }
+}
