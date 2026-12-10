@@ -1,0 +1,2 @@
+{ "name": "signal-harbour-site", "private": true, "type": "module",
+  "scripts": { "test": "node test/test.mjs", "preview": "node test/dev-server.mjs" } }
