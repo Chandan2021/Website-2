@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><title>Google Ads audit and fixes | Max Opti AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1a33;--deep:#091226;--mist:#f2f5f9;--card:#fff;--signal:#0b7a75;--teal:#19c3b1;--lime:#c8f169;--red:#e5484d;--amber:#f5a524;--line:#d6dfea;--muted:#47556e;--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Instrument Sans","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:400 1rem/1.55 var(--body)}
+a{color:var(--signal)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.bar{background:linear-gradient(135deg,var(--deep),#0f2a4a 60%,#0b4b52);color:#fff}
+.w{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.5rem;font:700 1.2rem var(--display);color:#fff;text-decoration:none}.logo svg{width:28px;height:28px}
+.top a.l{color:#dbe7f5;text-decoration:none;margin-left:1.1rem;font-weight:500}
+h1,h2,h3{font-family:var(--display);margin:0}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:8px;font:700 .95rem var(--body);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(14,26,51,.2)}.btn.lime{background:var(--lime);color:var(--deep)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.red{background:var(--red)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem;box-shadow:0 4px 14px rgba(14,26,51,.05)}
+.hero{padding:2.5rem 0 3.5rem}.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;letter-spacing:-.02em;max-width:16em}.hero p{color:#c3d3e8;font-size:1.15rem;max-width:36em}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}.row input{flex:1 1 240px;font:inherit;padding:.8rem 1rem;border-radius:8px;border:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-top:-2rem}
+.steps .card b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--lime);font:700 1rem var(--display);margin-bottom:.6rem}
+.steps p{margin:.3rem 0 0;color:var(--muted)}
+.note{color:var(--muted);font-size:.92rem}.hide{display:none!important}
+.err{background:#fde8e8;color:#8a1c1f;padding:.8rem 1rem;border-radius:8px;margin:1rem 0}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
+.chip{display:inline-block;font:700 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:.2rem .65rem;border-radius:99px;background:#e4ebf3;color:#33415c;margin-left:.5rem;vertical-align:middle}
+.chip.good{background:#d9f5ee;color:#0a5a55}.chip.critical,.chip.high{background:#fde0e0;color:#8a1c1f}.chip.medium,.chip.low{background:#fdecc8;color:#6b3f00}
+.herocard{display:grid;grid-template-columns:auto 1fr auto;gap:1.5rem;align-items:center}
+.ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--s)*1%),#e4ebf3 0)}
+.ring span{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 2.1rem var(--display)}
+.big{font:700 clamp(1.4rem,3vw,1.9rem) var(--display)}.red{color:var(--red)}.amb{color:#b8741a}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:1rem 0}
+.kpi{display:flex;gap:.8rem;align-items:center}.kpi i{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--ink),#16547a);display:grid;place-items:center}
+.kpi svg{width:22px;height:22px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kpi b{display:block;font:700 1.35rem var(--display);line-height:1.1}.kpi span{color:var(--muted);font-size:.85rem}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem}
+.cb{margin:.55rem 0}.cb .t{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem}.cb .tr{height:10px;background:#e4ebf3;border-radius:6px;overflow:hidden;margin-top:.2rem}.cb .tr i{display:block;height:100%;background:var(--ink);border-radius:6px}.cb .tr i.z{background:var(--red)}
+.sev{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:.7rem 0}.sev i{display:block}
+.leg{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}.leg b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.3rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.4rem 0 .6rem}.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:.4rem 1rem;font:600 .9rem var(--body);cursor:pointer;color:var(--ink)}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.f{border-left:6px solid var(--amber);margin:.7rem 0;padding:1rem 1.2rem}.f.critical,.f.high{border-left-color:var(--red)}
+.f h3{font-size:1.1rem;margin:.3rem 0 .2rem}.f p{margin:.2rem 0;color:var(--muted)}.f .act{color:var(--ink)}.f .imp{font-weight:700;color:var(--red)}
+.f button.d{background:none;border:0;color:var(--signal);font:700 .88rem var(--body);cursor:pointer;padding:.3rem 0}
+.tw{overflow-x:auto;margin-top:.4rem}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--line)}th{background:#eef2f6}
+.q{border:2px solid var(--ink)}.q h2{font-size:1.4rem}.qi{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--line)}.qi:last-of-type{border-bottom:0}.qi small{display:block;color:var(--muted)}
+.lock{background:linear-gradient(135deg,var(--deep),#124b6b);color:#fff;border-radius:12px;padding:1.2rem;margin:1rem 0}.lock p{color:#c3d3e8;margin:.3rem 0}.lock .btn{margin-top:.6rem}
+.ok{background:#d9f5ee;color:#0a5a55;padding:.7rem 1rem;border-radius:8px;margin:.8rem 0}
+.hist{list-style:none;padding:0;margin:.5rem 0 0}.hist li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+pre.code{background:#091226;color:#dbe7f5;border-radius:10px;padding:1rem;max-height:240px;overflow:auto;font:.78rem/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin-top:.8rem}.choice button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:.9rem;font:600 1rem var(--body);cursor:pointer;color:var(--ink)}.choice button:hover{border-color:var(--signal)}
+@media(max-width:820px){.herocard,.two{grid-template-columns:1fr}.ring{margin:0 auto}}
+</style></head>
+<body>
+<div class="bar"><div class="w"><div class="top"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#c8f169"/><path d="M6 22l7-8 5 5 8-10" fill="none" stroke="#091226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Max Opti AI</a><div><a class="l" href="index.html">Home</a><a class="l" href="index.html#scan">Free site scan</a></div></div>
+<div class="hero" id="landing"><h1>Fix your Google Ads waste in minutes, not weeks</h1>
+<p>Connect your account with Google. We find wasted spend, explain it in plain English and, when you approve, fix it for you.</p>
+<div class="row"><input id="em" type="email" placeholder="you@email.com" aria-label="Email"><button class="btn lime" id="go" type="button">Connect Google Ads</button></div>
+<div class="row" style="margin-top:.6rem"><button class="btn ghost" id="demo" type="button" style="color:#fff;border-color:rgba(255,255,255,.5)">See a sample account</button><button class="btn ghost" id="alt" type="button" style="color:#fff;border-color:rgba(255,255,255,.5)">No Google sign-in? Use the script</button></div>
+<p class="note" id="gnote" style="color:#9fb1ca"></p></div></div></div>
+<div class="w" id="main"><div id="msg"></div>
+<div class="steps" id="how"><div class="card"><b>1</b><h3>Connect</h3><p>Sign in with Google and pick your account. Takes about a minute.</p></div><div class="card"><b>2</b><h3>Review for free</h3><p>See every issue, ranked, with the money at stake.</p></div><div class="card"><b>3</b><h3>Approve</h3><p>Subscribe, then tick the fixes you want. Nothing changes without your tick.</p></div><div class="card"><b>4</b><h3>We apply</h3><p>Approved changes go live in your account and are logged. Disconnect any time.</p></div></div>
+<div class="card hide" id="perm" style="margin-top:1rem"><h3>About the permission Google asks for</h3><p class="note">Google words it as "view and manage your Google Ads campaigns". Google has only one permission level for this, so it includes the ability to edit. We read data only until you subscribe, we change only the items you approve, and every change is logged. You can disconnect here, or revoke access at myaccount.google.com/permissions.</p></div>
+<div id="setup"></div><div id="dash" class="hide"></div></div>
+<script>
+(function(){
+var tok="",R=null,timer=null,G=false,filt="all",sel={};
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function api(u,o){return fetch(u,o).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(!j)throw new Error("The service is not responding (status "+r.status+").");if(!r.ok){var e=new Error(j.error||"Request failed");e.code=r.status;throw e}return j})})}
+function post(u,b){return api(u,{method:"POST",headers:{"content-type":"application/json","x-token":tok},body:JSON.stringify(b||{})})}
+function get(u){return api(u,{headers:{"x-token":tok}})}
+function err(m){var d=el("div","err",m);$("msg").replaceChildren(d)}
+function money(v){return v==null?"n/a":new Intl.NumberFormat("en-AU",{style:"currency",currency:R.currency||"AUD",maximumFractionDigits:0}).format(v)}
+var CAT={waste:["wasted-keywords","negative-candidates","zero-conv-campaigns","no-conversions"],settings:["search-on-display","search-partners","spend-concentration"],ads:["disapproved-ads","single-ad","poor-ad-strength"],budget:["budget-limited-winners","lost-to-rank","low-quality-score"]};
+function cat(id){for(var k in CAT)if(CAT[k].indexOf(id)>-1)return k;return"other"}
+function showLanding(on){$("landing").classList.toggle("hide",!on);$("how").classList.toggle("hide",!on);$("perm").classList.toggle("hide",!on)}
+function newAcct(){var e=$("em").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){err("Please enter a valid email.");return Promise.reject()}
+ return api("/api/ads/new",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:e})}).then(function(a){tok=a.token;history.replaceState(null,"","#"+tok);return a})}
+$("go").onclick=function(){if(!G){err("One-click Google connect is being switched on. Use the script option meanwhile, or try the sample account.");return}
+ $("go").disabled=true;newAcct().then(function(){location.href="/api/ads/google/start?t="+tok}).catch(function(e){$("go").disabled=false;if(e&&e.message)err(e.message)})};
+$("alt").onclick=function(){newAcct().then(function(a){showLanding(false);scriptSetup(a.script)}).catch(function(e){if(e&&e.message)err(e.message)})};
+$("demo").onclick=function(){api("/api/ads/demo",{method:"POST",headers:{"content-type":"application/json"},body:"{}"}).then(function(a){tok=a.token;history.replaceState(null,"","#"+tok);load()}).catch(function(e){err(e.message)})};
+function scriptSetup(script){var b=el("div","card");b.appendChild(el("h2","","Install the read-only script (about 3 minutes)"));var ol=el("ol");["In Google Ads open Tools, then Bulk actions, then Scripts.","Click +, name it Max Opti AI, delete the sample code and paste the script below.","Click Authorize, then Run. This page updates by itself."].forEach(function(x){ol.appendChild(el("li","",x))});b.appendChild(ol);
+ if(script){b.appendChild(el("pre","code",script));var cp=el("button","btn","Copy script");cp.onclick=function(){navigator.clipboard.writeText(script).then(function(){cp.textContent="Copied"})};b.appendChild(cp)}
+ b.appendChild(el("p","note","Waiting for your first upload. The script can read only. To let us apply fixes later, connect with Google instead."));$("setup").replaceChildren(b);start()}
+function start(){clearInterval(timer);load();timer=setInterval(load,6000)}
+function load(){get("/api/ads/report").then(function(r){R=r;G=r.googleEnabled;if(r.status=="ready"||(r.google&&!r.google.selected)){showLanding(false);$("setup").replaceChildren();render()}else if(!$("setup").children.length){showLanding(false);var b=el("div","card");b.appendChild(el("h2","","Waiting for your data..."));b.appendChild(el("p","note","Keep this page open. If you used the script, run it in Google Ads."));$("setup").appendChild(b);start()}}).catch(function(e){clearInterval(timer);showLanding(true);err(e.code==401?"This link is not valid. Start again below.":e.message)})}
+function kpiIcon(p){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");var x=document.createElementNS("http://www.w3.org/2000/svg","path");x.setAttribute("d",p);s.appendChild(x);return s}
+function render(){var D=$("dash");D.classList.remove("hide");D.replaceChildren();var r=R;
+ var a=el("div","acct"),l=el("div");l.appendChild(el("h2","",r.name||"Your account"));var ch=el("span","chip "+(r.demo?"":"good"),r.demo?"Sample data":(r.google&&r.google.selected?"Connected with Google":"Script upload"));l.lastChild.appendChild(ch);a.appendChild(l);
+ var bt=el("div");if(r.google&&r.google.selected){var rf=el("button","btn ghost","Refresh data");rf.onclick=function(){rf.disabled=true;rf.textContent="Refreshing...";post("/api/ads/google/sync").then(load).catch(function(e){err(e.message)})};bt.appendChild(rf);var dc=el("button","btn ghost","Disconnect");dc.style.marginLeft=".5rem";dc.onclick=function(){post("/api/ads/google/disconnect").then(function(){history.replaceState(null,"","ads.html");location.reload()})};bt.appendChild(dc)}a.appendChild(bt);D.appendChild(a);
+ if(r.google&&!r.google.selected){var c=el("div","card");c.appendChild(el("h3","","Choose the account to review"));var ch2=el("div","choice");r.google.accounts.forEach(function(x){var b=el("button","",x.name+" ("+x.id+")");b.onclick=function(){post("/api/ads/google/select",{customerId:x.id}).then(load).catch(function(e){err(e.message)})};ch2.appendChild(b)});c.appendChild(ch2);D.appendChild(c);return}
+ var bad=r.findings.some(function(f){return f.severity=="critical"||f.severity=="high"})||r.score<50,col=r.findings.length==0?"#9fb1ca":bad?"#e5484d":"#f5a524";
+ var h=el("div","card herocard"),rg=el("div","ring");rg.style.setProperty("--s",r.score);rg.style.setProperty("--c",col);rg.appendChild(el("span","",r.score));h.appendChild(rg);
+ var t=el("div");t.appendChild(el("div","big "+(bad?"red":"amb"),r.findings.length==0?"No issues found":bad?"Needs urgent attention":"Fix recommended"));t.appendChild(el("p","",r.findings.length+" issue"+(r.findings.length==1?"":"s")+" found. About "+money(r.estimatedWaste)+" a month could be recovered (estimate based on the last 30 days)."));h.appendChild(t);
+ var go=el("a","btn","Review the fixes");go.href="#queue";h.appendChild(go);D.appendChild(h);
+ var s=r.summary,k=el("div","kpis");[["Spend",money(s.spend),"M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"],["Conversions",s.conversions,"M20 6L9 17l-5-5"],["Cost per conversion",s.cpa==null?"n/a":money(s.cpa),"M3 12h4l3-8 4 16 3-8h4"],["Return on ad spend",s.roas==null?"n/a":s.roas+"x","M3 17l6-6 4 4 8-8M15 7h6v6"],["Campaigns",s.campaigns,"M4 6h16M4 12h16M4 18h10"]].forEach(function(x){var d=el("div","card kpi"),i=el("i");var sv=kpiIcon(x[2]);i.appendChild(sv);d.appendChild(i);var tx=el("div");tx.appendChild(el("b","",x[1]));tx.appendChild(el("span","",x[0]));d.appendChild(tx);k.appendChild(d)});D.appendChild(k);
+ var two=el("div","two"),c1=el("div","card");c1.appendChild(el("h3","","Where your money goes"));var mx=Math.max.apply(null,r.campaignsList.map(function(c){return c.cost}).concat([1]));
+ r.campaignsList.forEach(function(c){var d=el("div","cb"),tt=el("div","t");tt.appendChild(el("span","",c.name));tt.appendChild(el("span","",money(c.cost)+" | "+c.conv+" conv"));d.appendChild(tt);var tr=el("div","tr"),i=el("i",c.conv==0&&c.cost>0?"z":"");i.style.width=(c.cost/mx*100)+"%";tr.appendChild(i);d.appendChild(tr);c1.appendChild(d)});
+ var c2=el("div","card");c2.appendChild(el("h3","","Issues by severity"));var cnt={critical:0,high:0,medium:0,low:0};r.findings.forEach(function(f){cnt[f.severity]++});var sv=el("div","sev"),lg=el("div","leg"),cl={critical:"#e5484d",high:"#f0777b",medium:"#f5a524",low:"#fbd38d"};
+ Object.keys(cnt).forEach(function(k2){if(cnt[k2]){var i=el("i");i.style.flex=cnt[k2];i.style.background=cl[k2];sv.appendChild(i)}var s2=el("span");var b=el("b");b.style.background=cl[k2];s2.appendChild(b);s2.appendChild(document.createTextNode(k2+" "+cnt[k2]));lg.appendChild(s2)});c2.appendChild(sv);c2.appendChild(lg);two.append(c1,c2);D.appendChild(two);
+ var tabs=el("div","tabs");[["all","All"],["urgent","Urgent"],["waste","Wasted spend"],["settings","Settings"],["ads","Ads"],["budget","Budget and quality"]].forEach(function(x){var b=el("button",filt==x[0]?"on":"",x[1]);b.onclick=function(){filt=x[0];render()};tabs.appendChild(b)});D.appendChild(tabs);
+ r.findings.filter(function(f){return filt=="all"||(filt=="urgent"?(f.severity=="critical"||f.severity=="high"):cat(f.id)==filt)}).forEach(function(f){var c=el("div","card f "+f.severity);c.appendChild(el("span","chip "+f.severity,f.severity));c.appendChild(el("h3","",f.title));c.appendChild(el("p","",f.why));c.appendChild(el("p","act","What to do: "+f.action));if(f.impact)c.appendChild(el("p","imp","Spend involved: "+money(f.impact)));
+  if(f.evidence.length){var tw=el("div","tw hide"),tb=el("table"),k2=Object.keys(f.evidence[0]),hr=el("tr");k2.forEach(function(x){hr.appendChild(el("th","",x))});tb.appendChild(hr);f.evidence.forEach(function(e){var tr=el("tr");k2.forEach(function(x){tr.appendChild(el("td","",e[x]))});tb.appendChild(tr)});tw.appendChild(tb);var d=el("button","d","Show details");d.onclick=function(){tw.classList.toggle("hide");d.textContent=tw.classList.contains("hide")?"Show details":"Hide details"};c.append(d,tw)}D.appendChild(c)});
+ queue(D);
+ var hs=el("div","card");hs.style.marginTop="1rem";hs.appendChild(el("h3","","Change history"));if(!r.changes.length)hs.appendChild(el("p","note","No changes yet. Everything we apply is logged here."));else{var u=el("ul","hist");r.changes.forEach(function(c){var li=el("li"),a2=el("span","",c.title+" ("+c.detail+")"),b2=el("span","chip "+(c.status=="applied"?"good":c.status=="failed"?"high":""),c.status);li.append(a2,b2);u.appendChild(li)});hs.appendChild(u)}D.appendChild(hs);
+ D.appendChild(el("p","note","Data last updated "+new Date(r.updated).toLocaleString()+". Estimates are based on 30 days of your own data and are not guarantees."))}
+function queue(D){var r=R,q=el("div","card q");q.id="queue";q.style.marginTop="1.4rem";q.appendChild(el("h2","","Fix queue"));q.appendChild(el("p","note","Tick the changes you approve. We apply only what you tick, and log every change."));
+ var can=r.paid&&r.plan=="care",live=r.demo||(r.google&&r.google.selected);
+ if(!can){var lk=el("div","lock");lk.appendChild(el("h3","","Subscribe to apply fixes"));lk.appendChild(el("p","","Reviewing is free. Applying changes to your Google Ads account needs the Managed plan: "+("A$"+r.plans.care.aud+" per month, cancel any time.")));
+  lk.appendChild(el("p","","You are not charged and nothing changes until you subscribe and approve items below."));
+  if(r.payLinks&&r.payLinks.care){var a=el("a","btn lime","Subscribe: A$"+r.plans.care.aud+"/month");a.href=r.payLinks.care;lk.appendChild(a)}
+  else{var b=el("button","btn lime","Subscribe: A$"+r.plans.care.aud+"/month");b.onclick=function(){b.disabled=true;post("/api/ads/checkout",{plan:"care"}).then(function(d){if(d.url)location.href=d.url;else if(d.demo)return post("/api/ads/demo-unlock",{plan:"care"}).then(load)}).catch(function(e){b.disabled=false;err(e.message)})};lk.appendChild(b);if(r.payDemo)lk.appendChild(el("p","note","Demo mode: no real payment is taken until Stripe is connected.")).style.color="#9fb1ca"}
+  q.appendChild(lk)}
+ else if(!live){var lk2=el("div","lock");lk2.appendChild(el("h3","","Connect Google Ads to apply changes"));lk2.appendChild(el("p","","You are subscribed. To apply changes we need your Google permission."));var cb=el("a","btn lime","Connect with Google");cb.href="/api/ads/google/start?t="+encodeURIComponent(tok);lk2.appendChild(cb);q.appendChild(lk2)}
+ else q.appendChild(el("div","ok","Subscribed: Managed plan active."));
+ if(!r.actions.length)q.appendChild(el("p","","Nothing can be applied automatically right now. Manual steps are listed in the findings above."));
+ r.actions.forEach(function(x){if(!(x.id in sel))sel[x.id]=true;var row=el("label","qi"),cb2=el("input");cb2.type="checkbox";cb2.checked=sel[x.id];cb2.disabled=!(can&&live);cb2.onchange=function(){sel[x.id]=cb2.checked;upd()};var d=el("div");d.appendChild(el("strong","",x.title));d.appendChild(el("small","",x.detail));row.append(cb2,d);q.appendChild(row)});
+ var ap=el("button","btn","Apply");ap.style.marginTop="1rem";var armed=false;
+ function n(){return r.actions.filter(function(x){return sel[x.id]}).length}
+ function upd(){armed=false;ap.className="btn";ap.disabled=!(can&&live&&n());ap.textContent=!can?"Subscribe to apply changes":!live?"Connect Google Ads first":"Apply "+n()+" approved change"+(n()==1?"":"s")}upd();
+ ap.onclick=function(){if(!armed){armed=true;ap.className="btn red";ap.textContent=r.demo?"Click again to confirm (sample, nothing is changed)":"Click again to confirm: this changes your live account";return}
+  ap.disabled=true;ap.textContent="Applying...";post("/api/ads/apply",{ids:r.actions.filter(function(x){return sel[x.id]}).map(function(x){return x.id})}).then(function(d){var f=d.results.filter(function(x){return x.status=="failed"}).length;$("msg").replaceChildren(el(f?"div":"div",f?"err":"ok",f?f+" change(s) failed. See the history for details.":"Done. "+d.results.length+" change(s) "+(r.demo?"simulated.":"applied.")));load()}).catch(function(e){upd();err(e.code==402?"Please subscribe before applying changes.":e.message)})};
+ if(r.actions.length)q.appendChild(ap);D.appendChild(q)}
+fetch("/api/ads/config").then(function(r){return r.json()}).then(function(c){G=c.google;$("gnote").textContent=G?"":"One-click Google connect is not switched on yet on this site."}).catch(function(){});
+var q2=new URLSearchParams(location.search).get("e");if(q2)err({denied:"Google sign-in was cancelled or denied.",expired:"That sign-in expired. Please try again.",norefresh:"Google did not grant ongoing access. Please try again and accept all permissions."}[q2]||"Something went wrong.");
+var h=location.hash.slice(1);if(/^[a-f0-9]{24}\.[a-f0-9]+$/.test(h)){tok=h;showLanding(false);start()}
+})();
+</script></body></html>
